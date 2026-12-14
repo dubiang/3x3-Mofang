@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f6fc">
 <link rel="icon" href="./cube.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="方寸魔方">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>方寸魔方</title>
 </head>
 <body>
@@ -52,6 +58,10 @@
 <button id="view"><svg viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3"/><circle cx="12" cy="12" r="4"/></svg>重置视角</button>
 </div>
 </footer>
+<aside id="upgrade" role="status" hidden>
+<div><strong>新版本已就绪</strong><small>更新将重新开始本局，保留排行榜</small></div>
+<button id="later" type="button">稍后</button><button id="apply-update" type="button">更新</button>
+</aside>
 <div id="notice" role="status" hidden></div>
 <dialog id="board" aria-labelledby="board-title">
 <form method="dialog"><h2 id="board-title">排行榜</h2><button aria-label="关闭排行榜">×</button></form>
@@ -74,6 +84,7 @@
 <label id="speed-row">演示速度<select id="speed"></select></label>
 <button id="replay" type="button">重看新手教程</button>
 <div id="session-actions" hidden></div>
+<div id="offline" role="status">正在准备离线资源…</div>
 <button id="save" value="save">完成</button>
 </form>
 </dialog>

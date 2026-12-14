@@ -129,3 +129,5 @@ document.addEventListener('visibilitychange',() => {
   refresh()
 })
 tutorial(canvas,scene,lesson,()=>clock.now(),refresh,teaching.beginPreview)
+
+import './pwa.ts'

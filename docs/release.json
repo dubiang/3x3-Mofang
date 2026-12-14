@@ -1,0 +1,15 @@
+{
+  "version": "5ea4996e1eef6d9f7a2b8555a648b8a4bb05eed31afb8481e842e2ad801859c8",
+  "files": {
+    "assets/cube-DSPogz8g.svg": "sha256-ib1XNrBJJ/OwxuSkfDtx03OcvNPwN6oFCMwt87NDsmk=",
+    "assets/index-C-WhjMkR.js": "sha256-n3XcTr1QiglnBXuFckP1De/jBSm04U4if+EksWpBNcQ=",
+    "assets/index-DJF8ovjG.css": "sha256-BJcbU+JvlLQYYbb4Ac3fyOWzzD/wryVxGvVHRw0MrnY=",
+    "assets/three-C52itS8y.js": "sha256-YP69SIKzXYPuX+1JJXxxEEZ/q+TxvGTBjT9MPrzW7vQ=",
+    "icon-180.png": "sha256-rR48bPn9E5XnEUfMXTWImyqMRcvp+uF3FpMgWu/VkgU=",
+    "icon-192.png": "sha256-RpzZ4Qq8VPq5RoZIj2sc6t52MWl/Yt/fnWe5SwX86fk=",
+    "icon-512.png": "sha256-nB5ubxYtDzC/x7DTh15SsF9pq+3EUOQJlSdnPubi2CY=",
+    "index.html": "sha256-0KCVT9g9Y2ol0c2F2hFOxAX/d7xfil0gJJora9TZ3ks=",
+    "manifest.webmanifest": "sha256-lIGrBpAlqRI1AqbHWHVH9qYGi4nuWdesRlTwQNSFx8w=",
+    "sw.js": "sha256-z9ovPOqbl5fAGQae1YvfZLr/MF7WsX5T5uqpxI2tcO8="
+  }
+}

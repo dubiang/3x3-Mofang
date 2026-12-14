@@ -212,3 +212,10 @@ header #phase,.learning header #phase{margin:0 0 0 auto;white-space:nowrap}
 #board tbody tr:first-child td{background:#f3f1ff;color:#5141cc;font-weight:700}
 #board p{font-size:13px;color:#606380;text-align:center;margin:0 0 4px}
 @media(max-height:360px){#board[open]{gap:4px;padding-block:6px}}
+
+#offline{font-size:13px;text-align:center;color:#606380;margin-top:10px}
+#upgrade{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:6px;padding:10px 12px;width:min(410px,94vw);background:white;box-shadow:0 6px 30px #27234933;border-radius:20px;font-size:15px}
+#upgrade div{flex:1}
+#upgrade small{display:block;color:#656682;font-size:12px;margin-top:3px}
+#upgrade button{width:58px;height:44px;font-size:14px;border-radius:14px}
+#apply-update{background:#6153e9;color:white}
