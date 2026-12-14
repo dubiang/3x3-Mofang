@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fc">
+<link rel="icon" href="./cube.svg">
+<title>方寸魔方</title>
+</head>
+<body>
+<header>
+<h1><svg viewBox="0 0 36 36" fill="currentColor"><path d="M18 1 34 9 18 17 2 9Z"/><path opacity=".72" d="M1 11 17 19V35L1 27Z"/><path fill="#4336bb" d="M35 11 19 19V35L35 27Z"/></svg>方寸魔方</h1>
+<span id="phase" role="status">等待开始</span>
+<button id="ranking" aria-label="排行榜" title="排行榜" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10"/></svg></button>
+<button id="sound" type="button" aria-label="音效" aria-pressed="false" title="开启音效">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+    <path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+    <path class="slash" d="M3 3l18 18"/>
+  </svg>
+</button>
+</header>
+<section class="score" aria-label="挑战数据">
+<div id="exercise" hidden><b id="exercise-name"></b><div id="condition"></div></div>
+<div class="stats">
+<span><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 8 3-3m3-4 2-2"/></svg><strong id="timer" aria-label="用时">00:00.00</strong></span>
+<i></i><span><strong id="steps">0</strong>步</span>
+</div>
+<div id="hint-stop" role="status" hidden>已使用提示，计时停止</div>
+<div role="status" id="result"></div>
+</section>
+<main><canvas aria-label="三维魔方，滑动表面转层，拖动空白处调整视角"></canvas></main>
+<footer>
+<div class="tips"><span><svg viewBox="0 0 24 24"><path d="M9 12V5a2 2 0 0 1 4 0v6-2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v4l-2 6H10l-6-7q-1-3 2-2l3 2Z"/></svg>滑动表面转层</span><i></i><span><svg viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5"/><circle cx="12" cy="12" r="2"/></svg>拖动空白处转视角</span></div>
+<div class="learn">
+<button id="choose" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><b>步骤学习</b></button>
+<button id="learn"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm1 4h4M12 17v-6m-2-2 2 2 2-2"/></svg><b>提示</b></button>
+<button id="settings" aria-label="设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>设置</button>
+</div>
+<div class="play">
+<button id="undo" aria-label="撤销" disabled><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h10q7 0 7 9"/></svg></button>
+<button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg><b>打乱</b></button>
+<button id="redo" aria-label="重做" disabled><svg viewBox="0 0 24 24"><path d="m15 4 6 6-6 6M20 10h-10q-7 0-7 9"/></svg></button>
+</div>
+<section id="lesson" hidden>
+<div class="headline"><b id="stage"></b><small id="progress"></small></div>
+<div id="tokens" aria-label="操作方向"></div>
+<div id="playback"><button id="stop">停止演示</button><button id="skip">跳过演示</button></div>
+</section>
+<div class="actions">
+<button id="cube"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.4 7M3 5v6h6"/></svg><b>重置魔方</b></button>
+<button id="view"><svg viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3"/><circle cx="12" cy="12" r="4"/></svg>重置视角</button>
+</div>
+</footer>
+<div id="notice" role="status" hidden></div>
+<dialog id="board" aria-labelledby="board-title">
+<form method="dialog"><h2 id="board-title">排行榜</h2><button aria-label="关闭排行榜">×</button></form>
+<nav aria-label="排行周期"><button data-period="week">周榜</button><button data-period="month">月榜</button><button data-period="life">生涯榜</button></nav>
+<section><table><thead><tr><th>名次</th><th>还原用时</th><th>完成时间</th></tr></thead><tbody></tbody></table></section>
+<p role="status"></p>
+</dialog>
+<dialog id="stages" aria-labelledby="stages-title">
+<div class="stage-head"><h2 id="stages-title">步骤学习</h2><button id="cancel" aria-label="关闭">×</button></div>
+<div id="choices"></div>
+</dialog>
+<dialog id="options" aria-labelledby="settings-title">
+<form method="dialog">
+<h2 id="settings-title">设置</h2>
+<fieldset>
+<legend>学习模式</legend>
+<label><input name="mode" type="radio" value="auto" checked>为我演示</label>
+<label><input name="mode" type="radio" value="guided">指导我操作</label>
+</fieldset>
+<label id="speed-row">演示速度<select id="speed"></select></label>
+<button id="replay" type="button">重看新手教程</button>
+<div id="session-actions" hidden></div>
+<button id="save" value="save">完成</button>
+</form>
+</dialog>
+<dialog id="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-text">
+  <svg class="welcome-icon" viewBox="0 0 56 56" aria-hidden="true">
+    <rect width="56" height="56" rx="18" fill="#efedff"/>
+    <path d="M28 10 45 19 28 28 11 19Z" fill="#7769ff"/>
+    <path d="M10 22 26.5 31V48L10 39Z" fill="#a198ff"/>
+    <path d="M46 22 29.5 31V48L46 39Z" fill="#5142cc"/>
+  </svg>
+  <h2 id="welcome-title">新手教程</h2>
+  <p id="welcome-text">跟着手指看一遍，学会转动魔方、调整视角和使用两种提示。</p>
+  <div><button id="dismiss">跳过</button><button id="start-tour" autofocus>开始</button></div>
+</dialog>
+<dialog id="tour" aria-labelledby="tour-title">
+  <div class="tour-caption">
+    <div aria-live="polite"><div class="tour-heading"><small id="tour-count"></small><b id="tour-title"></b></div><p id="tour-tip"></p></div>
+    <button id="exit-tour">跳过</button>
+  </div>
+  <div id="touch-trail" aria-hidden="true"></div>
+  <div id="finger" aria-hidden="true">
+    <i></i>
+    <svg viewBox="0 0 60 74" fill="#fff" stroke="#483bc6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 40V10a6 6 0 0 1 12 0v19a5.6 5.6 0 0 1 11 0v3a5.3 5.3 0 0 1 10 2v3c4-3 9-1 9 5v8c0 7-5 12-6 19H22c-2-9-9-14-18-25-5-7 1-13 7-8l5 4Z"/>
+      <path d="M28 28v8m11-6v8m10-4v7" fill="none"/>
+      <path d="M24 64h27" stroke="#d7d2fa" stroke-width="4"/>
+    </svg>
+  </div>
+</dialog>
+<script type="module" src="./src/main.ts"></script>
+</body></html>

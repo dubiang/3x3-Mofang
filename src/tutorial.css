@@ -1,0 +1,44 @@
+#welcome{width:min(334px,calc(100vw - 36px));padding:26px 23px 22px;text-align:center;border-radius:26px}
+#welcome::backdrop{background:#26234459;backdrop-filter:blur(6px)}
+#welcome .welcome-icon{width:56px;stroke:none}
+#welcome h2{margin:12px 0 8px;font-size:23px}
+#welcome p{margin:0 auto 23px;max-width:249px;color:#686a86;font-size:15px;line-height:1.75}
+#welcome div{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+#welcome button{height:48px;border-radius:14px}
+#dismiss,#options #replay{background:#f3f4fb;color:#5a5e7f;border:0;box-shadow:none}
+#options #replay{margin-top:10px;color:#5546d3}
+#start-tour{background:#6054ea;color:white;border:0;box-shadow:0 6px 15px #5548e839}
+#start-tour:focus-visible,#exit-tour:focus-visible{outline:2px solid #988dfa;outline-offset:3px}
+#tour{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-height:none;max-width:none;padding:0;margin:0;background:transparent;overflow:hidden;border-radius:0;box-shadow:none;touch-action:none}
+#tour::backdrop{background:transparent;backdrop-filter:none}
+.tour-caption{display:flex;align-items:center;justify-content:space-between;gap:7px;position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 10px);left:calc(env(safe-area-inset-left) + 12px);right:calc(env(safe-area-inset-right) + 12px);margin:auto;max-width:535px;padding:12px 12px 12px 16px;border:1px solid #dddff5;border-radius:18px;background:#fff;box-shadow:0 5px 24px #3531650c}
+.tour-heading{display:flex;align-items:center;gap:9px;font-size:16px}
+#tour-count{background:#eeecff;color:#5547d0;border-radius:7px;font:600 12px system-ui;padding:3px 7px}
+#tour-tip{color:#515574;line-height:1.45;margin:5px 0 0;font-size:14px}
+#exit-tour{width:56px;height:44px;font-size:14px;color:#5748d8;border:0;background:#f2f1ff;box-shadow:none;border-radius:12px;flex-shrink:0}
+#finger,#touch-trail{pointer-events:none;position:absolute;left:0;top:0;will-change:transform}
+#finger{opacity:0;transition:opacity .15s}
+#finger svg{fill:#fff;stroke:#4436b7;stroke-width:2.6;position:absolute;width:58px;left:-21px;top:-10px;transform-origin:21px 10px;transform:rotate(-18deg);filter:drop-shadow(0 3px 4px #27205349)}
+#finger i{position:absolute;top:-13px;left:-13px;width:26px;height:26px;background:#7062ff4a;border:2px solid #5648ed;border-radius:50%;box-shadow:0 0 0 2px #ffffffda}
+#touch-trail{height:6px;border-radius:6px;transform-origin:0 50%;background:#7262ff;box-shadow:0 0 0 2px #ffffffdc;width:0;margin-top:-3px}
+.touring header,.touring .score,.touring #notice{visibility:hidden}
+.touring .tips{visibility:hidden}
+.touring #options{z-index:6;position:fixed;inset:75px 0 0;margin:auto;box-shadow:0 0 0 100vmax #191a3f55,0 16px 70px #17143e3b}
+.touring #options :is(#speed-row,#replay,#session-actions){display:none}
+.touring .tour-target{outline:3px solid #7366ff;outline-offset:3px}
+@media(max-height:700px){
+  .tour-caption{top:calc(env(safe-area-inset-top) + 4px);padding:6px 10px}
+  #tour-tip{font-size:13px;margin-top:3px}
+  .touring header{min-height:74px}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #welcome{padding:14px 20px}
+  #welcome .welcome-icon{width:40px}
+  #welcome h2{margin:6px 0}
+  #welcome p{margin-bottom:14px;font-size:14px}
+  .touring{padding-top:calc(68px + env(safe-area-inset-top))}
+  .touring .score{display:none}
+  .touring #options{width:min(460px,88vw);padding:9px 16px}
+  .touring #options label{margin:4px 0}
+  .touring #options #save{margin-top:3px}
+}
